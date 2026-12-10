@@ -1,0 +1,87 @@
+/* === Animasi Fade-in saat scroll === */
+.fade-in {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s ease-out,
+    transform 0.8s ease-out;
+}
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* === Ornamen Floral Background Cover === */
+.floral-bg {
+  background-image:
+    radial-gradient(
+      circle at 20% 20%,
+      rgba(197, 160, 89, 0.25) 0,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 80%,
+      rgba(95, 111, 82, 0.25) 0,
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 80% 20%,
+      rgba(197, 160, 89, 0.15) 0,
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 20% 80%,
+      rgba(95, 111, 82, 0.15) 0,
+      transparent 30%
+    );
+}
+
+/* === Lightbox === */
+#lightbox.active {
+  display: flex;
+}
+
+/* === Scrollbar Halus === */
+#wishList::-webkit-scrollbar {
+  width: 6px;
+}
+#wishList::-webkit-scrollbar-track {
+  background: transparent;
+}
+#wishList::-webkit-scrollbar-thumb {
+  background: rgba(95, 111, 82, 0.3);
+  border-radius: 3px;
+}
+
+/* === Animasi cover close === */
+#cover.hidden-cover {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(1.05);
+  transition:
+    opacity 1s ease,
+    transform 1s ease;
+}
+
+/* === Countdown pill === */
+.count-item {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  border-radius: 12px;
+  padding: 12px 4px;
+  text-align: center;
+}
+.dark .count-item {
+  background: rgba(36, 36, 36, 0.7);
+  border-color: rgba(197, 160, 89, 0.4);
+}
+
+/* === Reduced motion === */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}

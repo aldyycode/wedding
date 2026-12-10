@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="id" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Undangan Pernikahan — Raka & Sinta</title>
+    <meta
+      name="description"
+      content="Undangan pernikahan digital Raka & Sinta"
+    />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              ivory: "#FAF8F5",
+              sage: "#5F6F52",
+              gold: "#C5A059",
+              charcoal: "#2C2C2C",
+              "dark-bg": "#1A1A1A",
+              "dark-card": "#242424",
+            },
+            fontFamily: {
+              serif: ['"Cormorant Garamond"', "serif"],
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body
+    class="bg-ivory dark:bg-dark-bg text-charcoal dark:text-gray-100 font-sans antialiased overflow-x-hidden"
+  >
+    <!-- ============ 1. COVER / OPENING SCREEN ============ -->
+    <div
+      id="cover"
+      class="fixed inset-0 z-[100] flex items-center justify-center bg-ivory dark:bg-dark-bg transition-opacity duration-1000"
+    >
+      <div
+        class="absolute inset-0 opacity-20 pointer-events-none floral-bg"
+      ></div>
+      <div class="relative z-10 text-center px-6 max-w-md mx-auto">
+        <p
+          class="text-xs tracking-[0.3em] uppercase text-sage dark:text-gold mb-6"
+        >
+          The Wedding Of
+        </p>
+        <h1
+          class="font-serif text-4xl sm:text-5xl text-sage dark:text-gold mb-2"
+        >
+          Raka &amp; Sinta
+        </h1>
+        <p class="text-sm text-charcoal/70 dark:text-gray-400 mb-8">
+          Sabtu, 21 Desember 2026
+        </p>
+
+        <div
+          class="border-t border-b border-sage/30 dark:border-gold/30 py-4 mb-8"
+        >
+          <p class="text-xs text-charcoal/60 dark:text-gray-400 mb-1">
+            Kepada Yth. Bapak/Ibu/Saudara/i
+          </p>
+          <p
+            id="guestName"
+            class="font-serif text-xl text-sage dark:text-gold font-semibold"
+          >
+            Tamu Undangan
+          </p>
+        </div>
+
+        <button
+          id="openBtn"
+          class="bg-sage hover:bg-sage/90 text-white px-8 py-3 rounded-full text-sm tracking-wider transition-all hover:scale-105 shadow-lg"
+        >
+          Buka Undangan
+        </button>
+      </div>
+    </div>
+
+    <!-- ============ 2. FLOATING MUSIC + DARK MODE ============ -->
+    <div class="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+      <button
+        id="themeToggle"
+        aria-label="Toggle Dark Mode"
+        class="w-12 h-12 rounded-full bg-white dark:bg-dark-card shadow-lg flex items-center justify-center hover:scale-110 transition"
+      >
+        <svg
+          id="sunIcon"
+          class="w-5 h-5 text-gold hidden"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M12 2.25a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V3a.75.75 0 01.75-.75zM12 18.75a.75.75 0 01.75.75v2.25a.75.75 0 01-1.5 0V19.5a.75.75 0 01.75-.75zM2.25 12a.75.75 0 01.75-.75h2.25a.75.75 0 010 1.5H3a.75.75 0 01-.75-.75zM18.75 12a.75.75 0 01.75-.75H21.75a.75.75 0 010 1.5H19.5a.75.75 0 01-.75-.75zM4.22 4.22a.75.75 0 011.06 0l1.59 1.59a.75.75 0 01-1.06 1.06L4.22 5.28a.75.75 0 010-1.06zM17.13 17.13a.75.75 0 011.06 0l1.59 1.59a.75.75 0 01-1.06 1.06l-1.59-1.59a.75.75 0 010-1.06zM4.22 19.78a.75.75 0 010-1.06l1.59-1.59a.75.75 0 011.06 1.06l-1.59 1.59a.75.75 0 01-1.06 0zM17.13 6.87a.75.75 0 010-1.06l1.59-1.59a.75.75 0 011.06 1.06l-1.59 1.59a.75.75 0 01-1.06 0zM12 7.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9z"
+          />
+        </svg>
+        <svg
+          id="moonIcon"
+          class="w-5 h-5 text-sage"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path
+            d="M21.75 15.002a9.718 9.718 0 01-6.25 2.25 9.75 9.75 0 01-9.75-9.75c0-2.42.88-4.64 2.34-6.36A10.5 10.5 0 1012 22.5a10.5 10.5 0 009.75-7.498z"
+          />
+        </svg>
+      </button>
+      <button
+        id="musicToggle"
+        aria-label="Toggle Music"
+        class="w-12 h-12 rounded-full bg-sage text-white shadow-lg flex items-center justify-center hover:scale-110 transition"
+      >
+        <svg
+          id="playIcon"
+          class="w-5 h-5"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path d="M8 5v14l11-7z" />
+        </svg>
+        <svg
+          id="pauseIcon"
+          class="w-5 h-5 hidden"
+          fill="currentColor"
+          viewBox="0 0 24 24"
+        >
+          <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+        </svg>
+      </button>
+    </div>
+    <audio id="bgMusic" loop preload="none">
+      <source src="assets/audio/wedding-song.mp3" type="audio/mpeg" />
+    </audio>
+
+    <!-- ============ 3. HERO SECTION ============ -->
+    <main id="mainContent" class="opacity-0 transition-opacity duration-1000">
+      <section
+        class="relative min-h-screen flex items-center justify-center px-4 py-20"
+      >
+        <div class="absolute inset-0">
+          <img
+            src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1600&q=80"
+            alt="Wedding"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-ivory/80 dark:bg-dark-bg/85"></div>
+        </div>
+        <div class="relative z-10 text-center max-w-2xl mx-auto fade-in">
+          <p class="text-xs tracking-[0.4em] uppercase text-gold mb-4">
+            Save The Date
+          </p>
+          <h2
+            class="font-serif text-5xl sm:text-7xl text-sage dark:text-gold mb-4"
+          >
+            Raka &amp; Sinta
+          </h2>
+          <p
+            class="text-base sm:text-lg text-charcoal/70 dark:text-gray-300 mb-8"
+          >
+            Sabtu, 21 Desember 2026
+          </p>
+          <div
+            id="countdown"
+            class="grid grid-cols-4 gap-2 sm:gap-4 max-w-md mx-auto"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ============ 4. QUOTE ============ -->
+      <section class="py-20 px-6">
+        <div class="max-w-2xl mx-auto text-center fade-in">
+          <div
+            class="border border-sage/30 dark:border-gold/30 rounded-lg p-8 sm:p-12 relative"
+          >
+            <div
+              class="absolute -top-4 left-1/2 -translate-x-1/2 bg-ivory dark:bg-dark-bg px-4"
+            >
+              <svg
+                class="w-6 h-6 text-gold"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zM0 21v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10H0z"
+                />
+              </svg>
+            </div>
+            <p
+              class="font-serif text-lg sm:text-xl italic text-charcoal dark:text-gray-200 leading-relaxed"
+            >
+              "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan
+              untukmu pasangan hidup dari jenismu sendiri, supaya kamu dapat
+              ketenangan hati, dan menjadikan kasih sayang di antara kamu."
+            </p>
+            <p class="text-sm text-sage dark:text-gold mt-4">
+              — QS. Ar-Rum: 21
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 5. PROFIL MEMPELAI ============ -->
+      <section class="py-20 px-6 bg-white/50 dark:bg-dark-card/50">
+        <div class="max-w-4xl mx-auto">
+          <h3
+            class="font-serif text-3xl text-center text-sage dark:text-gold mb-12 fade-in"
+          >
+            Mempelai
+          </h3>
+          <div class="grid md:grid-cols-2 gap-12">
+            <!-- Mempelai Wanita -->
+            <div class="text-center fade-in">
+              <div
+                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-gold mb-4"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?w=400&q=80"
+                  alt="Sinta"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <h4 class="font-serif text-2xl text-sage dark:text-gold mb-1">
+                Sinta Ayu Lestari, S.Psi
+              </h4>
+              <p class="text-sm text-charcoal/60 dark:text-gray-400 mb-3">
+                Putri Pertama dari<br />Bapak Ahmad Subarjo &amp; Ibu Sri
+                Wahyuni
+              </p>
+              <a
+                href="https://instagram.com/sinta"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 text-xs bg-sage text-white px-4 py-2 rounded-full hover:bg-sage/90 transition"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85 0-3.2.01-3.58.07-4.85.15-3.23 1.66-4.77 4.92-4.92 1.27-.06 1.64-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1012 18.16 6.16 6.16 0 0012 5.84zm0 10.16a4 4 0 110-8 4 4 0 010 8zm6.4-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"
+                  />
+                </svg>
+                @sinta
+              </a>
+            </div>
+            <!-- Mempelai Pria -->
+            <div class="text-center fade-in">
+              <div
+                class="w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-gold mb-4"
+              >
+                <img
+                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80"
+                  alt="Raka"
+                  class="w-full h-full object-cover"
+                />
+              </div>
+              <h4 class="font-serif text-2xl text-sage dark:text-gold mb-1">
+                Raka Pratama Wijaya, S.Kom
+              </h4>
+              <p class="text-sm text-charcoal/60 dark:text-gray-400 mb-3">
+                Putra Kedua dari<br />Bapak Hendra Wijaya &amp; Ibu Ratna Sari
+              </p>
+              <a
+                href="https://instagram.com/raka"
+                target="_blank"
+                rel="noopener"
+                class="inline-flex items-center gap-2 text-xs bg-sage text-white px-4 py-2 rounded-full hover:bg-sage/90 transition"
+              >
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                  <path
+                    d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85 0 3.2-.01 3.58-.07 4.85-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07-3.2 0-3.58-.01-4.85-.07-3.26-.15-4.77-1.7-4.92-4.92-.06-1.27-.07-1.64-.07-4.85 0-3.2.01-3.58.07-4.85.15-3.23 1.66-4.77 4.92-4.92 1.27-.06 1.64-.07 4.85-.07zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.2-4.35-2.62-6.78-6.98-6.98C15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1012 18.16 6.16 6.16 0 0012 5.84zm0 10.16a4 4 0 110-8 4 4 0 010 8zm6.4-11.85a1.44 1.44 0 100 2.88 1.44 1.44 0 000-2.88z"
+                  />
+                </svg>
+                @raka
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 6. DETAIL ACARA ============ -->
+      <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+          <h3
+            class="font-serif text-3xl text-center text-sage dark:text-gold mb-12 fade-in"
+          >
+            Detail Acara
+          </h3>
+          <div class="grid md:grid-cols-2 gap-6">
+            <!-- Akad -->
+            <div
+              class="bg-white dark:bg-dark-card rounded-xl p-8 shadow-sm border border-sage/10 fade-in"
+            >
+              <p class="text-xs tracking-widest uppercase text-gold mb-2">
+                Akad Nikah
+              </p>
+              <h4 class="font-serif text-2xl text-sage dark:text-gold mb-4">
+                Sabtu, 21 Desember 2026
+              </h4>
+              <p class="text-sm text-charcoal/70 dark:text-gray-300 mb-1">
+                ⏰ 08.00 - 10.00 WIB
+              </p>
+              <p class="text-sm font-medium mt-4 mb-1">Masjid Al-Ikhlas</p>
+              <p class="text-sm text-charcoal/60 dark:text-gray-400 mb-6">
+                Jl. Merdeka No. 123, Jakarta Pusat
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <a
+                  href="https://maps.google.com/?q=Masjid+Al-Ikhlas+Jakarta"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-xs bg-sage text-white px-4 py-2 rounded-full hover:bg-sage/90 transition"
+                  >Lihat Maps</a
+                >
+                <a
+                  href="#"
+                  data-cal="akad"
+                  class="text-xs border border-sage text-sage dark:text-gold dark:border-gold px-4 py-2 rounded-full hover:bg-sage hover:text-white transition"
+                  >Simpan Kalender</a
+                >
+              </div>
+            </div>
+            <!-- Resepsi -->
+            <div
+              class="bg-white dark:bg-dark-card rounded-xl p-8 shadow-sm border border-sage/10 fade-in"
+            >
+              <p class="text-xs tracking-widest uppercase text-gold mb-2">
+                Resepsi
+              </p>
+              <h4 class="font-serif text-2xl text-sage dark:text-gold mb-4">
+                Sabtu, 21 Desember 2026
+              </h4>
+              <p class="text-sm text-charcoal/70 dark:text-gray-300 mb-1">
+                ⏰ 11.00 - 15.00 WIB
+              </p>
+              <p class="text-sm font-medium mt-4 mb-1">Gedung Graha Wisata</p>
+              <p class="text-sm text-charcoal/60 dark:text-gray-400 mb-6">
+                Jl. Sudirman Kav. 5, Jakarta Selatan
+              </p>
+              <div class="flex flex-wrap gap-2">
+                <a
+                  href="https://maps.google.com/?q=Graha+Wisata+Jakarta"
+                  target="_blank"
+                  rel="noopener"
+                  class="text-xs bg-sage text-white px-4 py-2 rounded-full hover:bg-sage/90 transition"
+                  >Lihat Maps</a
+                >
+                <a
+                  href="#"
+                  data-cal="resepsi"
+                  class="text-xs border border-sage text-sage dark:text-gold dark:border-gold px-4 py-2 rounded-full hover:bg-sage hover:text-white transition"
+                  >Simpan Kalender</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 7. LOVE STORY ============ -->
+      <section class="py-20 px-6 bg-white/50 dark:bg-dark-card/50">
+        <div class="max-w-2xl mx-auto">
+          <h3
+            class="font-serif text-3xl text-center text-sage dark:text-gold mb-12 fade-in"
+          >
+            Kisah Cinta
+          </h3>
+          <div class="relative border-l-2 border-gold/40 ml-4 space-y-10">
+            <div class="pl-8 relative fade-in">
+              <div
+                class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gold"
+              ></div>
+              <p class="text-xs tracking-widest text-gold mb-1">2019</p>
+              <h4 class="font-serif text-xl text-sage dark:text-gold mb-1">
+                Pertama Bertemu
+              </h4>
+              <p class="text-sm text-charcoal/70 dark:text-gray-300">
+                Bertemu di acara kampus, tak sengaja duduk bersebelahan.
+              </p>
+            </div>
+            <div class="pl-8 relative fade-in">
+              <div
+                class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gold"
+              ></div>
+              <p class="text-xs tracking-widest text-gold mb-1">2021</p>
+              <h4 class="font-serif text-xl text-sage dark:text-gold mb-1">
+                Mulai Menjalin Kasih
+              </h4>
+              <p class="text-sm text-charcoal/70 dark:text-gray-300">
+                Setelah 2 tahun berteman, akhirnya memutuskan untuk bersama.
+              </p>
+            </div>
+            <div class="pl-8 relative fade-in">
+              <div
+                class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gold"
+              ></div>
+              <p class="text-xs tracking-widest text-gold mb-1">2025</p>
+              <h4 class="font-serif text-xl text-sage dark:text-gold mb-1">
+                Lamaran
+              </h4>
+              <p class="text-sm text-charcoal/70 dark:text-gray-300">
+                Di tepi pantai Bali saat sunset, Raka melamar Sinta.
+              </p>
+            </div>
+            <div class="pl-8 relative fade-in">
+              <div
+                class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-gold"
+              ></div>
+              <p class="text-xs tracking-widest text-gold mb-1">2026</p>
+              <h4 class="font-serif text-xl text-sage dark:text-gold mb-1">
+                Menikah
+              </h4>
+              <p class="text-sm text-charcoal/70 dark:text-gray-300">
+                Menyatukan janji suci untuk selamanya.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 8. GALERI ============ -->
+      <section class="py-20 px-6">
+        <div class="max-w-4xl mx-auto">
+          <h3
+            class="font-serif text-3xl text-center text-sage dark:text-gold mb-12 fade-in"
+          >
+            Galeri
+          </h3>
+          <div
+            id="gallery"
+            class="grid grid-cols-2 md:grid-cols-3 gap-3 fade-in"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ============ 9. AMPLOP DIGITAL ============ -->
+      <section class="py-20 px-6 bg-white/50 dark:bg-dark-card/50">
+        <div class="max-w-2xl mx-auto text-center">
+          <h3 class="font-serif text-3xl text-sage dark:text-gold mb-4 fade-in">
+            Wedding Gift
+          </h3>
+          <p class="text-sm text-charcoal/60 dark:text-gray-400 mb-8 fade-in">
+            Doa restu Anda adalah hadiah terbaik. Namun jika ingin memberi tanda
+            kasih, kami sediakan kanal berikut.
+          </p>
+          <div class="space-y-4 fade-in">
+            <div
+              class="bg-white dark:bg-dark-card rounded-xl p-6 shadow-sm border border-sage/10 flex items-center justify-between"
+            >
+              <div class="text-left">
+                <p class="text-xs text-gold uppercase tracking-widest">
+                  Bank BCA
+                </p>
+                <p
+                  class="font-mono text-lg text-charcoal dark:text-gray-100"
+                  data-account="1234567890"
+                >
+                  1234567890
+                </p>
+                <p class="text-xs text-charcoal/60 dark:text-gray-400">
+                  a.n. Sinta Ayu Lestari
+                </p>
+              </div>
+              <button
+                class="copyBtn text-xs bg-sage text-white px-4 py-2 rounded-full hover:bg-sage/90 transition"
+                data-copy="1234567890"
+              >
+                Salin
+              </button>
+            </div>
+            <div
+              class="bg-white dark:bg-dark-card rounded-xl p-6 shadow-sm border border-sage/10 flex items-center justify-between"
+            >
+              <div class="text-left">
+                <p class="text-xs text-gold uppercase tracking-widest">
+                  E-Wallet (GoPay)
+                </p>
+                <p
+                  class="font-mono text-lg text-charcoal dark:text-gray-100"
+                  data-account="081234567890"
+                >
+                  081234567890
+                </p>
+                <p class="text-xs text-charcoal/60 dark:text-gray-400">
+                  a.n. Raka Pratama
+                </p>
+              </div>
+              <button
+                class="copyBtn text-xs bg-sage text-white px-4 py-2 rounded-full hover:bg-sage/90 transition"
+                data-copy="081234567890"
+              >
+                Salin
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ 10. RSVP ============ -->
+      <section class="py-20 px-6">
+        <div class="max-w-2xl mx-auto">
+          <h3
+            class="font-serif text-3xl text-center text-sage dark:text-gold mb-4 fade-in"
+          >
+            RSVP &amp; Ucapan
+          </h3>
+          <p
+            class="text-sm text-center text-charcoal/60 dark:text-gray-400 mb-8 fade-in"
+          >
+            Berikan konfirmasi kehadiran &amp; doa terbaik Anda.
+          </p>
+
+          <form
+            id="rsvpForm"
+            class="space-y-4 bg-white dark:bg-dark-card p-6 rounded-xl shadow-sm border border-sage/10 fade-in"
+          >
+            <input
+              type="text"
+              id="rsvpName"
+              placeholder="Nama Anda"
+              required
+              class="w-full px-4 py-3 rounded-lg border border-sage/20 dark:border-gold/20 bg-ivory dark:bg-dark-bg text-sm focus:outline-none focus:ring-2 focus:ring-sage"
+            />
+            <select
+              id="rsvpAttendance"
+              required
+              class="w-full px-4 py-3 rounded-lg border border-sage/20 dark:border-gold/20 bg-ivory dark:bg-dark-bg text-sm focus:outline-none focus:ring-2 focus:ring-sage"
+            >
+              <option value="">Konfirmasi Kehadiran</option>
+              <option value="hadir">Hadir</option>
+              <option value="tidak">Tidak Hadir</option>
+              <option value="ragu">Masih Ragu</option>
+            </select>
+            <input
+              type="number"
+              id="rsvpGuests"
+              min="1"
+              max="10"
+              value="1"
+              placeholder="Jumlah Tamu"
+              class="w-full px-4 py-3 rounded-lg border border-sage/20 dark:border-gold/20 bg-ivory dark:bg-dark-bg text-sm focus:outline-none focus:ring-2 focus:ring-sage"
+            />
+            <textarea
+              id="rsvpMessage"
+              rows="3"
+              placeholder="Ucapan &amp; doa..."
+              class="w-full px-4 py-3 rounded-lg border border-sage/20 dark:border-gold/20 bg-ivory dark:bg-dark-bg text-sm focus:outline-none focus:ring-2 focus:ring-sage"
+            ></textarea>
+            <button
+              type="submit"
+              class="w-full bg-sage text-white py-3 rounded-lg text-sm font-medium hover:bg-sage/90 transition"
+            >
+              Kirim Ucapan
+            </button>
+          </form>
+
+          <div
+            id="wishList"
+            class="mt-8 space-y-3 max-h-96 overflow-y-auto pr-2"
+          ></div>
+        </div>
+      </section>
+
+      <!-- ============ 11. FOOTER ============ -->
+      <footer
+        class="py-16 px-6 text-center bg-sage dark:bg-dark-card text-white"
+      >
+        <p class="font-serif text-2xl mb-2">Terima Kasih</p>
+        <p class="text-sm opacity-80 mb-4 max-w-md mx-auto">
+          Merupakan suatu kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i
+          berkenan hadir dan memberikan doa restu.
+        </p>
+        <p class="font-serif text-3xl mt-6">Raka &amp; Sinta</p>
+        <p class="text-xs opacity-60 mt-2">21 . 12 . 2026</p>
+      </footer>
+    </main>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <div
+      id="lightbox"
+      class="fixed inset-0 z-[200] bg-black/90 hidden items-center justify-center p-4"
+    >
+      <button
+        id="closeLightbox"
+        class="absolute top-4 right-4 text-white text-3xl"
+      >
+        &times;
+      </button>
+      <img
+        id="lightboxImg"
+        src=""
+        alt=""
+        class="max-w-full max-h-full rounded-lg"
+      />
+    </div>
+
+    <!-- ============ TOAST ============ -->
+    <div
+      id="toast"
+      class="fixed bottom-24 left-1/2 -translate-x-1/2 bg-charcoal dark:bg-gold text-white dark:text-charcoal px-6 py-3 rounded-full text-sm shadow-lg opacity-0 transition-opacity z-[150] pointer-events-none"
+    ></div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/guest.js"></script>
+    <script src="js/gallery.js"></script>
+    <script src="js/rsvp.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
